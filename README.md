@@ -240,9 +240,9 @@ Briefing-Search는 제가 개인적으로 운영하는 AI 뉴스 데일리 브�
 
 ## 4. 로컬 예제에서 실제 서비스로: 더한 것 네 가지
 
-![Claude Code가 Amazon Cognito에서 토큰을 받아 AgentCore Runtime의 MCP 서버를 부르고, 서버는 Amazon DynamoDB에 읽기 전용으로 접근하며, 서버 주소는 등록할 때 AWS Agent Registry에서 읽는 구성도](img/system-arch-ko.png)
+![Claude Code가 Amazon Cognito에서 토큰을 받아 AgentCore Runtime의 MCP 서버를 부르고, 서버 안에는 도구 search_articles와 스킬 article-search가 함께 있으며, 서버는 Amazon DynamoDB에 읽기 전용으로 접근하고, 서버 주소는 등록할 때 AWS Agent Registry에서 읽는 구성도](img/system-arch-ko.png)
 
-*그림 2. Briefing-Search의 구성. ① 토큰 받기, ② MCP 요청, ③ 읽기 전용. 서버 주소는 등록할 때 AWS Agent Registry에서 한 번 읽는다(점선).*
+*그림 2. Briefing-Search의 구성. Runtime의 MCP 서버 안에 도구(`search_articles`)와 스킬(`article-search`)이 함께 있다. ① 토큰 받기, ② MCP 요청, ③ 읽기 전용. 서버 주소는 등록할 때 AWS Agent Registry에서 한 번 읽는다(점선).*
 
 서버 코드의 구조는 로컬 예제와 같습니다. 실제 서비스가 되려면 네 가지를 더해야 했습니다.
 
