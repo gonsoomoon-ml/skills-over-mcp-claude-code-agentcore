@@ -1,0 +1,8 @@
+# 실행하면 생기는 파일 — 저장소에 올리지 않는다
+__pycache__/
+.pytest_cache/
+.venv/
+02-briefing-search/build/
+02-briefing-search/cc-run/
+# 6절의 훅이 받아 온 스킬
+.claude/skills/
