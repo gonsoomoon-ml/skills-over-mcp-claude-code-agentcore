@@ -2,7 +2,7 @@
 
 Skills over MCP가 공개됐다는 소식을 보고 이런 궁금증이 드셨을 것입니다.
 
-- "MCP 서버가 스킬을 준다는 것은 정확히 무슨 뜻일까?"
+- "MCP 서버가 스킬을 준다는 것은 정확히 무슨 뜻이고, 왜 필요할까?"
 - "내 컴퓨터에 없는 스킬을 Claude Code는 언제, 어떻게 읽어 올까?"
 - "실제 서비스에 쓰려면 무엇이 더 필요할까?"
 
@@ -25,6 +25,8 @@ Claude Code를 Amazon Bedrock으로 연결해 쓰는 경우는 6절에서 따로
 MCP 서버는 지금까지 주로 **도구(tool)** 를 내보냈습니다. 도구는 서버가 할 수 있는 일 하나를 이름, 설명, 입력 형식으로 알려 줍니다. 예를 들어 `search_articles(keywords)`는 키워드로 기사를 찾는 기능입니다.
 
 **스킬(skill)** 은 그 도구를 어떤 순서로, 어떻게 쓰는지 적은 작업 지침입니다. `SKILL.md` 파일 하나와, 필요할 때 함께 읽는 보조 파일로 이루어집니다. 발표 글의 말을 빌리면, 도구의 이름과 설명은 서버가 무엇을 할 수 있는지는 알려 주지만 특정한 상황을 어떻게 처리할지는 알려 주지 않습니다.
+
+어떻게 쓸지는 그동안 서버 지침(`instructions`)에 넣거나 스킬로 따로 설치했습니다. 그런데 서버 지침은 연결할 때 `server/discover` 응답의 한 필드로 오고 담을 수 있는 길이에 한계가 있습니다. 따로 설치한 스킬은 서버와 버전·배포가 갈라집니다. MCP 규격 변경 제안서 [SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension)이 이 두 가지를 Skills over MCP가 필요한 이유로 꼽습니다.
 
 Skills over MCP는 이 지침을 서버가 도구와 함께 내려 주게 합니다. 스킬은 서버와 함께 갱신되므로, 개발자는 도구와 지침을 함께 내보내고 사용자는 따로 설치할 것이 없습니다. 스킬은 도구 하나의 사용법부터 여러 도구를 묶은 작업 절차, 조직의 업무 방식까지 담을 수 있습니다.
 
@@ -401,7 +403,7 @@ Claude Code의 기능이 아니라 규격을 이용한 우회이므로, Bedrock 
 
 글머리의 세 질문에 답하면 이렇습니다.
 
-- **MCP 서버가 스킬을 준다는 것은?** 도구를 어떤 순서로 어떻게 쓸지 적은 지침을 서버가 도구와 함께 내려 준다는 뜻입니다. 스킬이 서버와 함께 갱신되므로 사용자는 설치할 것이 없습니다.
+- **MCP 서버가 스킬을 준다는 것은? 왜 필요할까?** 도구를 어떤 순서로 어떻게 쓸지 적은 지침을 서버가 도구와 함께 내려 준다는 뜻입니다. 그동안 쓰던 서버 지침은 길이에 한계가 있고, 따로 설치한 스킬은 서버와 버전·배포가 갈라집니다. 이제는 스킬이 서버와 함께 갱신되므로 사용자는 설치할 것이 없습니다.
 - **Claude Code는 언제, 어떻게 읽어 올까?** 연결할 때 이름과 설명만 받고(`skills/list`), 실행할 때 `SKILL.md`를, `SKILL.md`가 가리킬 때 보조 파일을 읽습니다(`resources/read`).
 - **실제 서비스에는 무엇이 더 필요할까?** 이 사례에서는 호스팅(AgentCore Runtime), 인증(Cognito와 `headersHelper`), 권한(IAM 정책 조건), 레지스트리(AWS Agent Registry)를 더했습니다.
 
@@ -413,6 +415,7 @@ Claude Code의 기능이 아니라 규격을 이용한 우회이므로, Bedrock 
 
 - Anthropic, [MCP servers can now ship skills, run tasks, and more with Claude](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more) (2026-11-24)
 - MCP, [Skills 확장 개요](https://modelcontextprotocol.io/extensions/skills/overview), [Skills 확장 규격](https://github.com/modelcontextprotocol/ext-skills)
+- MCP, [SEP-2640: Skills Extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (Motivation 절)
 - Claude Code 문서, [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp)
 - AWS, [Amazon Bedrock AgentCore 개발자 가이드](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/)
 - [FastMCP](https://gofastmcp.com)
