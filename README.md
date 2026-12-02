@@ -279,6 +279,8 @@ ctl.create_agent_runtime(
 
 서버는 Runtime이 요청을 보내는 `0.0.0.0:8000/mcp`에서 듣고, 도구는 예제의 목록 대신 DynamoDB를 읽습니다. 또 Runtime은 세션 ID 헤더(`X-Amzn-Bedrock-AgentCore-Runtime-Session-Id`)가 없는 요청을 각각 새 세션으로 처리하므로, 4.2의 `headersHelper`가 연결마다 세션 ID를 붙입니다.
 
+Runtime은 Skills 확장을 따로 이해하지 않습니다. 프로토콜을 MCP로 지정한 Runtime은 JWT를 검사하고 세션 ID로 microVM을 고른 뒤, 요청 본문(JSON-RPC)을 그대로 서버에 넘깁니다([공식 문서](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-mcp.html): "The payload of the InvokeAgentRuntime API is passed through directly"). `skills/list`와 `resources/read`를 처리하는 것은 microVM 안의 서버 SDK(FastMCP 4.2.6)입니다. 그림 4의 요청 이름도 Runtime이 아니라 서버의 요청 로그 미들웨어(`app/server.py`의 `RequestLog`)가 기록한 것입니다. 그래서 Skills 확장이나 2026-07-28 개정판의 `server/discover` 같은 새 요청도, Runtime의 지원을 기다릴 필요 없이 클라이언트(Claude Code)와 서버 SDK가 지원하면 동작합니다.
+
 ### 4.2 인증: Cognito 토큰과 `headersHelper`
 
 Runtime에 JWT 인증을 걸면 Cognito가 발급한 JWT 액세스 토큰을 가진 요청만 들어옵니다. 토큰은 60분 뒤 만료되므로 설정 파일에 적어 둘 수 없습니다. Claude Code의 `headersHelper`는 연결할 때마다 지정한 명령을 실행해, 그 명령이 출력한 JSON을 요청 헤더로 씁니다.
